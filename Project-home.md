@@ -23,3 +23,9 @@ When the coder instanciate a first node instance, he also creates a tree. To get
    * NodeIterator --> _Standard treenode's iterator class_
       * BinaryNodeIterator --> _Iterator for binaries treenodes (with pre-order, in-order and post-order browse)_
 
+## Use examples ##
+1. Basic treenode
+
+`$tableOfContents = new Node('index');
+$chapter1 = $tableOfContents->addChild(new Node('chap1', "Chapter 1 : Introduction"));
+$chapter2 = $tableOfContents->addChild(new Node('chap2', "Chapter 2 : Let's code"));`
