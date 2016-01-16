@@ -26,6 +26,16 @@ When the coder instanciate a first node instance, he also creates a tree. To get
 ## Use examples ##
 1. Basic treenode
 
-`$tableOfContents = new Node('index');
-$chapter1 = $tableOfContents->addChild(new Node('chap1', "Chapter 1 : Introduction"));
-$chapter2 = $tableOfContents->addChild(new Node('chap2', "Chapter 2 : Let's code"));`
+    `use Marula\Node;`
+    
+    `$treenode = new Node('index', "Table of contents");`
+    
+    `$chapter1 = $treenode->addChild(new Node('chap1', "Chapter 1 : Introduction"));`
+    `$chapter1->addChild(new Node('dl-ide', "Download an IDE"));`
+    
+    `$chapter2 = $treenode->addChild(new Node('chap2', "Chapter 2 : Let's code"));`
+    `$chapter2->addChild(new Node('in-php', "2.1. With PHP"));`
+    `$chapter2->addChild(new Node('in-c', "2.2. With C/C++"));`
+    
+    `echo $treenode;`
+
