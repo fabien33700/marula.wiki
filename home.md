@@ -2,15 +2,15 @@
 
 ## Overview
 Marula project is a library for the implementation of treenodes in PHP.
-This language do NOT provide a build-in solution to create and use treenodes.
+Indeed, this language do NOT provide a build-in solution to create and use treenodes.
 
 ## Project's goal
 First of all, Marula is for me a project to learn and improve my skill in OOP with PHP.
-It is initially made for another of my projects, to provide treenode concept implementation to a parser project.
+It is initially made for another of my projects, to use treenodes for a parser project.
 
 ## API Organization
 **Important!** With Marula, there is no differences between tree and node. All nodes are trees, and conversely.
-When the coder instanciate a first node instance, he also creates a tree. To get the top of the tree, he can use root() method
+When the coder instanciate a first node instance, he also creates a tree. To get the top of the tree, he can use root() method.
 
 * [Nodes]
    * AbstractNode --> _Abstract class for standard node objects_
@@ -27,15 +27,25 @@ When the coder instanciate a first node instance, he also creates a tree. To get
 1. Basic treenode
 
 ```php 
-$treenode = new Node('index', "Table of contents");
+use Marula\Core\Node;
+    
+$tree = new Node(0, "Table of contents"); 
+$tree->add(1, "Chapter 1 : Introduction")->add(1, "Download an IDE");
 
-$chapter1 = $treenode->addChild(new Node('chap1', "Chapter 1 : Introduction"));
-$chapter1->addChild(new Node('dl-ide', "Download an IDE"));
+$tree->add(2, "Chapter 2 : Let's code");
+$tree->sibling(2)->add(1, "2.1. With PHP");
+$tree->sibling(2)->add(2, "2.2. With C/C++");
 
-$chapter2 = $treenode->addChild(new Node('chap2', "Chapter 2 : Let's code"));
-$chapter2->addChild(new Node('in-php', "2.1. With PHP"));
-$chapter2->addChild(new Node('in-c', "2.2. With C/C++"));
-
-echo $treenode;
+echo $tree;
 ```
 
+Execution of this code shows : 
+
+```
+[0]: Table of contents
+    [1]: Chapter 1 : Introduction
+        [1]: Download an IDE
+    [2]: Chapter 2 : Let's code
+        [1]: 2.1. With PHP
+        [2]: 2.2. With C/C++
+```
