@@ -8,12 +8,11 @@ Marula\Core\AbstractNode::key() — _Get the key of the current node_.
 int key ( )
 ```
 
-key() returns the key of the current node as an integer.
+
 
 
 ## Return Values ##
-
-The key() method returns the current node's value as an integer.
+key() returns the key of the current node as an integer.
 
 ## Examples ##
 
