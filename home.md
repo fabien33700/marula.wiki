@@ -28,13 +28,15 @@ When the coder instanciate a first node instance, he also creates a tree. To get
 To use Marula treenode's classes, you have to require the autoload in your code, like this :
 
 ```php
-require("./marula/autoload.php");
-Marula::register();
+require("./vendor/marula/autoload.php");
+Marula\Autoload::register();
 ```
 
 Then, use the *NodeFactory* static class to get new *Node instances.
 
 ```php
+use Marula\NodeFactory;
+
 $tree = NodeFactory::Node(1, "Tree root");
 $subitems = $tree->add(NodeFactory::BinaryNode(15));
 $bst = NodeFactory::BSTNode(18);
@@ -47,7 +49,7 @@ $bst = NodeFactory::BSTNode(18);
 > Create a tree, add siblings to it, and print the tree dump.
 
 ```php  
-$tree = NodeFactory::Node(0, "Table of contents"); 
+$tree = Marula\NodeFactory::Node(0, "Table of contents"); 
 $tree->add(1, "Chapter 1 : Introduction")->add(1, "Download an IDE");
 
 $tree->add(2, "Chapter 2 : Let's code");
@@ -73,6 +75,8 @@ Execution of this code shows :
 > Create a binary tree, add left and right siblings to it. Then, dump the tree.
 
 ```php 
+use Marula\NodeFactory;
+
 $tree = NodeFactory::BinaryNode(45);
   
 $tree->changeLs(NodeFactory::BinaryNode(33));
@@ -102,7 +106,7 @@ This code give that :
 ```php
 <?php
   // The tree build code
-  $tree = NodeFactory::Node(0, "Table of contents"); 
+  $tree = Marula\NodeFactory::Node(0, "Table of contents"); 
   $tree->add(1, "Chapter 1 : Introduction")->add(1, "Download an IDE");
 
   $tree->add(2, "Chapter 2 : Let's code");
