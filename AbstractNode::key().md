@@ -35,4 +35,4 @@ The key of the "thirteenth item" is 13
 
 ## See Also ##
 
-    value() - Get the value of the current node
+value() - Get the value of the current node
